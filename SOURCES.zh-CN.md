@@ -63,3 +63,24 @@ QCS9100 仅供对照。七条记录中，第 786 条进入异常诊断，第 788
 [Windows 11 ARM64](https://www.microsoft.com/software-download/windows11arm64) · [ISO](tools/inspect_iso.py) · [ARM64 drivers](https://learn.microsoft.com/windows-hardware/drivers/develop/building-arm64-drivers)
 
 两个本地 ISO 均包含 ARM64 加载程序。尚无真机 WinPE、桌面、驱动或恢复测试结果。
+
+## Guard G1
+
+2027 年 1 月 1–2 日 · 国行 Redmi Turbo 4 Pro。从 Fastboot 端口消失到确认 ADB 和 Android 启动完成的时间，单位为毫秒。
+
+| XBL | ADB | Android | 测试 |
+|---|---:|---:|---|
+| 797–798 | 23727 | 42015 | 对照 A · 3250 ms |
+| 799–800 | 20750 | 38306 | 对照 B · 250 ms |
+| 801–802 | 21246 | 37588 | 未确认 G1 |
+| 803–804 | 26748 | 43793 | RGB 采样 |
+| 805–806 | 24194 | 41315 | 两个地址 |
+| 807–808 | 24234 | 41673 | 查找标志 |
+
+**恢复。** S2 对照测试从 Android（794）返回耗时 38.446 秒，从原厂 Fastboot（796）返回耗时 37.251 秒。随后六次测试均在 A 槽返回 Android，记录为 PSHOLD 硬复位，RamDump 为 0 字节。最后一次测试前所核验的哈希一致。第 808 条记录后的核验尚未完成。这些测试未模拟 Guard 卡死。
+
+**计时。** 设定延迟缩短 3000 毫秒后，ADB 提前了 2977 毫秒恢复。这是支持 Guard 已执行的有力间接证据，每种方案仅试验一次。[计算脚本](tools/guard_timing.py)分别减去 20477 和 20500 毫秒的对照基线。第 808 条记录若采用较早的未识别 USB 事件，估算值从 3757 和 3734 变为 3170 和 3147 毫秒。相较于 0 或 6500 毫秒，均更接近 3250 毫秒标记。
+
+**显示。** Android 预览验证了 [G1 图案](display/G1-preview.svg)的 55296 个像素。[Unicorn](https://www.unicorn-engine.org/) 中的 ARM64 模拟结果与参考一致。尚未确认早期启动画面。两个候选地址和 120689 个偏移的计时结果与采样值为零相符。行跨度为 5120 字节时，单纯的标志偏移不太可能。ClearScreen 清屏、其他缓冲区布局或客户机访问受限均有可能。仍需对比 ExitBootServices 前后的状态。
+
+[10 项公开测试与电脑端指南](CONTRIBUTING.zh-CN.md) · 内部测试共 243 项（UB/CN 224 项，CN-loader 19 项）。公开测试另计。

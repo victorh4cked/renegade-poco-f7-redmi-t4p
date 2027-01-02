@@ -63,3 +63,24 @@ Check whether O10U scanout continues after DisplayDxe exits. The Android surface
 [Windows 11 ARM64](https://www.microsoft.com/software-download/windows11arm64) · [ISO](tools/inspect_iso.py) · [ARM64 drivers](https://learn.microsoft.com/windows-hardware/drivers/develop/building-arm64-drivers)
 
 Both local ISOs contained ARM64 loaders. WinPE, desktop, drivers and restoration still await hardware testing.
+
+## Guard G1
+
+January 1–2, 2027 · Redmi Turbo 4 Pro CN. Times in milliseconds from Fastboot port loss to confirmed ADB and completed Android startup.
+
+| XBL | ADB | Android | Trial |
+|---|---:|---:|---|
+| 797–798 | 23727 | 42015 | Control A · 3250 ms |
+| 799–800 | 20750 | 38306 | Control B · 250 ms |
+| 801–802 | 21246 | 37588 | G1 not confirmed |
+| 803–804 | 26748 | 43793 | RGB sample |
+| 805–806 | 24194 | 41315 | Two addresses |
+| 807–808 | 24234 | 41673 | Logo search |
+
+**Recovery.** S2 controls took 38.446 s from Android (794) and 37.251 s from stock Fastboot (796). All six subsequent trials returned to Android on slot A with PSHOLD Hard Reset and zero RamDump bytes. Checked hashes matched before the final trial. Post-808 verification is pending. These trials did not simulate a Guard hang.
+
+**Timer.** Reducing the configured delay by 3,000 ms brought ADB back 2,977 ms earlier. This strongly suggests Guard ran, with one trial per variant. The [calculation](tools/guard_timing.py) subtracts two control baselines of 20,477 and 20,500 ms. For 808, an earlier unidentified USB event gives 3,170 and 3,147 ms instead of 3,757 and 3,734 ms. All estimates are closer to the 3,250 ms marker than to 0 or 6,500 ms.
+
+**Display.** Android preview checks covered 55,296 [G1 pixels](display/G1-preview.svg). ARM64 emulation in [Unicorn](https://www.unicorn-engine.org/) matched the reference. Early boot visibility remains unconfirmed. Timing for two candidate addresses and 120,689 offsets is consistent with zero samples. A simple logo offset at a 5,120-byte stride is unlikely. ClearScreen, another surface layout or restricted guest access could explain the result. We need evidence before and after ExitBootServices.
+
+[10 public tests and PC instructions](CONTRIBUTING.en-US.md) · 243 internal checks (224 UB/CN and 19 CN-loader). Public tests are counted separately.

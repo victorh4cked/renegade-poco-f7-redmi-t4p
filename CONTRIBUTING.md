@@ -14,10 +14,11 @@ Use synthetic data only in issues and pull requests. Please include the device v
 
 ### Python
 
-Из корня проекта, Python 3.11 или новее. Для этих семи тестов достаточно стандартной библиотеки.
+Из корня проекта, Python 3.11 или новее. Для этих десяти тестов достаточно стандартной библиотеки.
 
 ```sh
 python -m unittest discover -s tools
+python tools/guard_timing.py
 python tools/entry_trace.py tools/synthetic_entry_signal.csv
 ```
 
@@ -34,3 +35,5 @@ python tools/entry_trace.py tools/synthetic_entry_signal.csv
 ### ISO
 
 Опциональная проверка собственного доверенного носителя — `python tools/inspect_iso.py FILE.iso`. Скрипт читает отдельные поля UDF, PE и WIM. Поддерживается только часть вариантов UDF. Файлы Windows в проект не входят.
+
+[Шесть запусков и замеры](SOURCES.md#guard-g1) · [Тесты расчёта](tools/test_guard_timing.py)

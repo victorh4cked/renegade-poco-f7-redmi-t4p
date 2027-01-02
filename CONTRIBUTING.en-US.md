@@ -10,10 +10,11 @@ Use synthetic data. Keep images, dumps, keys, raw logs, serial numbers, IMEIs an
 
 ## Python
 
-Run from the repository root with Python 3.11 or later. These seven tests use the standard library.
+Run from the repository root with Python 3.11 or later. These ten tests use the standard library.
 
 ```sh
 python -m unittest discover -s tools
+python tools/guard_timing.py
 python tools/entry_trace.py tools/synthetic_entry_signal.csv
 ```
 
@@ -37,3 +38,5 @@ Put Zig on PATH, install Capstone and run `python probe/verify_probe.py`. The te
 ## ISO
 
 Optionally run `python tools/inspect_iso.py FILE.iso` on your own trusted media. It reads selected UDF, PE and WIM fields and supports a limited set of UDF layouts. Windows files are excluded.
+
+[Six trials and measurements](SOURCES.en-US.md#guard-g1) · [Timing tests](tools/test_guard_timing.py)

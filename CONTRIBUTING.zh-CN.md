@@ -10,10 +10,11 @@
 
 ## Python
 
-在仓库根目录运行，使用 Python 3.11 或更高版本。七项测试只需标准库。
+在仓库根目录运行，使用 Python 3.11 或更高版本。十项测试只需标准库。
 
 ```sh
 python -m unittest discover -s tools
+python tools/guard_timing.py
 python tools/entry_trace.py tools/synthetic_entry_signal.csv
 ```
 
@@ -37,3 +38,5 @@ cc -std=c11 display/display_model.c -o display-test
 ## ISO
 
 可选命令 `python tools/inspect_iso.py FILE.iso` 只适用于自己持有的可信介质。读取部分 UDF、PE 和 WIM 字段，仅支持部分 UDF 布局。仓库不含 Windows 文件。
+
+[六次测试与测量数据](SOURCES.zh-CN.md#guard-g1) · [计时测试](tools/test_guard_timing.py)
